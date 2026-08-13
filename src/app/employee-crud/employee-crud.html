@@ -1,0 +1,222 @@
+<div class="mx-auto mt-10 max-w-7xl px-4">
+  <div class="grid gap-6 md:grid-cols-2">
+
+    <!-- Add / Edit Employee Card -->
+    <div class="overflow-hidden rounded-lg bg-white shadow-md">
+
+      <div class="bg-blue-600 px-6 py-4 text-white">
+        <h5 class="text-lg font-semibold">
+          {{ empObj.id === 0 ? 'Add Employee' : 'Update Employee' }}
+        </h5>
+      </div>
+
+      <div class="p-6">
+
+        <!-- Use existing methods from your TypeScript -->
+        <form
+          (ngSubmit)="empObj.id === 0 ? OnSaveEmployee() : OnUpdateEmployee()"
+        >
+
+          <!-- Name -->
+          <div class="mb-4">
+            <label
+              for="name"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Name
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="empObj.name"
+              id="name"
+              name="name"
+              placeholder="Enter employee name"
+              class="w-full rounded border border-gray-300 px-3 py-2
+                     text-gray-900 focus:border-blue-500
+                     focus:outline-none focus:ring-2
+                     focus:ring-blue-200"
+            />
+          </div>
+
+
+          <!-- Position -->
+          <div class="mb-4">
+            <label
+              for="position"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Position
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="empObj.position"
+              id="position"
+              name="position"
+              placeholder="Enter position"
+              class="w-full rounded border border-gray-300 px-3 py-2
+                     text-gray-900 focus:border-blue-500
+                     focus:outline-none focus:ring-2
+                     focus:ring-blue-200"
+            />
+          </div>
+
+
+          <!-- Department -->
+          <div class="mb-6">
+            <label
+              for="department"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Department
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="empObj.department"
+              id="department"
+              name="department"
+              placeholder="Enter department"
+              class="w-full rounded border border-gray-300 px-3 py-2
+                     text-gray-900 focus:border-blue-500
+                     focus:outline-none focus:ring-2
+                     focus:ring-blue-200"
+            />
+          </div>
+
+
+          <!-- Add / Update Button -->
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded
+                   bg-blue-600 px-4 py-2 text-sm font-medium
+                   text-white hover:bg-blue-700
+                   focus:outline-none focus:ring-2
+                   focus:ring-blue-500"
+          >
+            {{ empObj.id === 0 ? 'Add Employee' : 'Update Employee' }}
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+
+    <!-- Employee List Card -->
+    <div class="overflow-hidden rounded-lg bg-white shadow-md">
+
+      <div class="bg-green-600 px-6 py-4 text-white">
+        <h5 class="text-lg font-semibold">
+          Employee List
+        </h5>
+      </div>
+
+      <div class="p-6">
+
+        <div class="overflow-x-auto">
+
+          <table class="min-w-full divide-y divide-gray-200">
+
+            <thead class="bg-gray-50">
+              <tr>
+
+                <th class="px-4 py-3 text-left text-xs
+                           font-semibold uppercase
+                           tracking-wider text-gray-500">
+                  ID
+                </th>
+
+                <th class="px-4 py-3 text-left text-xs
+                           font-semibold uppercase
+                           tracking-wider text-gray-500">
+                  Name
+                </th>
+
+                <th class="px-4 py-3 text-left text-xs
+                           font-semibold uppercase
+                           tracking-wider text-gray-500">
+                  Position
+                </th>
+
+                <th class="px-4 py-3 text-left text-xs
+                           font-semibold uppercase
+                           tracking-wider text-gray-500">
+                  Department
+                </th>
+
+                <th class="px-4 py-3 text-left text-xs
+                           font-semibold uppercase
+                           tracking-wider text-gray-500">
+                  Actions
+                </th>
+
+              </tr>
+            </thead>
+
+
+            <tbody class="divide-y divide-gray-200 bg-white">
+
+              @for (item of empList(); track item.id) {
+
+                <tr class="hover:bg-gray-50">
+
+                  <td class="px-4 py-3 text-sm text-gray-700">
+                    {{ item.id }}
+                  </td>
+
+                  <td class="px-4 py-3 text-sm text-gray-700">
+                    {{ item.name }}
+                  </td>
+
+                  <td class="px-4 py-3 text-sm text-gray-700">
+                    {{ item.position }}
+                  </td>
+
+                  <td class="px-4 py-3 text-sm text-gray-700">
+                    {{ item.department }}
+                  </td>
+
+                  <td class="px-4 py-3 text-sm text-gray-700">
+
+                    <!-- Edit -->
+                    <button
+                      type="button"
+                      (click)="onEditEmployee(item)"
+                      class="mr-2 inline-flex rounded
+                             bg-yellow-400 px-3 py-1
+                             text-xs font-medium text-gray-800
+                             hover:bg-yellow-500"
+                    >
+                      Edit
+                    </button>
+
+                     <button
+                      type="button"
+                      (click)="onDeleteEmployee(item.id)"
+                      class="inline-flex rounded
+                             bg-red-500 px-3 py-1
+                             text-xs font-medium
+                             text-white
+                             hover:bg-red-600">
+
+                      Delete
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

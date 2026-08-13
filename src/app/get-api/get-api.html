@@ -1,0 +1,17 @@
+<h1>Get API</h1>
+
+<p>Todo count: {{ todoList().length }}</p>
+
+@if (todoList().length > 0) {
+  <p>Data is available!</p>
+
+  @for (item of todoList(); track item.id) {
+    <p>
+      ID: {{ item.id }} |
+      Title: {{ item.title }} |
+      Completed: {{ item.completed }}
+    </p>
+  }
+} @else {
+  <p>No data yet...</p>
+}
