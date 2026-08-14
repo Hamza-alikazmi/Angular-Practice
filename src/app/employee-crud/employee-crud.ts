@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { ConfigService } from '../services/config.service';
 
 @Component({
   selector: 'app-employee-crud',
@@ -14,7 +15,11 @@ export class EmployeeCrud implements OnInit {
 
   empList = signal<Employee[]>([]);
 
-  constructor(private http: HttpClient) {}
+  apiUrl: string;
+
+  constructor(private http: HttpClient, private configService: ConfigService) {
+    this.apiUrl = this.configService.getApiUrl();
+  }
 
   ngOnInit(): void {
     this.getAllEmployees();
@@ -38,7 +43,7 @@ export class EmployeeCrud implements OnInit {
 
     this.http
       .post(
-        'https://6a7c3cbba008c10e4cbf233d.mockapi.io/todo',
+        this.apiUrl,
         this.empObj
       )
       .subscribe({
@@ -71,7 +76,7 @@ export class EmployeeCrud implements OnInit {
 
     this.http
       .get<Employee[]>(
-        'https://6a7c3cbba008c10e4cbf233d.mockapi.io/todo'
+        this.apiUrl
       )
       .subscribe({
 
@@ -102,7 +107,7 @@ export class EmployeeCrud implements OnInit {
 
     this.http
       .put(
-        'https://6a7c3cbba008c10e4cbf233d.mockapi.io/todo/' +
+        this.apiUrl + '/' +
         this.empObj.id,
         this.empObj
       )
@@ -145,7 +150,7 @@ export class EmployeeCrud implements OnInit {
 
     this.http
       .delete(
-        'https://6a7c3cbba008c10e4cbf233d.mockapi.io/todo/' +
+        this.apiUrl + '/' +
         id
       )
       .subscribe({
